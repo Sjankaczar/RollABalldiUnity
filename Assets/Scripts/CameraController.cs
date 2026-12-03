@@ -13,6 +13,9 @@ public class CameraController : MonoBehaviour
  // Start is called before the first frame update.
  void Start()
     {
+        if (player == null)
+            return;
+
  // Calculate the initial offset between the camera's position and the player's position.
         offset = transform.position - player.transform.position; 
     }
@@ -20,6 +23,9 @@ public class CameraController : MonoBehaviour
  // LateUpdate is called once per frame after all Update functions have been completed.
  void LateUpdate()
     {
+        if (player == null)
+            return;
+
  // Maintain the same offset between the camera and player throughout the game.
         transform.position = player.transform.position + offset;  
     }
